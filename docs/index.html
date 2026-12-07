@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>問い合わせメールの仕分け（見本）</title>
+  <meta name="description" content="届いた問い合わせメールを分類し、急ぎ度・聞き返す質問・返事の下書きを出す仕組みの見本です。架空のデータの記録を再生します。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23233d4d'/%3E%3Cpath d='M7 10h18v12H7z' fill='none' stroke='%23fe7f2d' stroke-width='2.5'/%3E%3Cpath d='M7 10l9 7 9-7' fill='none' stroke='%23fe7f2d' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>問い合わせメールの仕分け</h1>
+      <p class="shop">ひなたぼっこ住まいメンテ（架空の店）の窓口</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="notice" aria-label="このページについて">
+      <p><span class="tag tag-sample">見本（架空のデータ）</span><span class="tag tag-replay">記録の再生です</span></p>
+      <p id="source-note">読み込み中…</p>
+    </section>
+
+    <p class="banner banner-warn" id="load-error" hidden>記録を読み込めませんでした。時間をおいて再読み込みしてください。</p>
+
+    <div class="layout" id="layout" hidden>
+      <section class="inbox" aria-labelledby="inbox-title">
+        <div class="inbox-head">
+          <h2 id="inbox-title">受信箱 <span class="count" id="count"></span></h2>
+          <div class="chips" role="group" aria-label="分類でしぼり込む" id="chips"></div>
+        </div>
+        <ul class="mail-list" id="mail-list"></ul>
+      </section>
+
+      <section class="detail" id="detail" aria-live="polite" tabindex="-1">
+        <p class="empty">左の一覧（スマートフォンでは上の一覧）からメールを1通選ぶと、仕分けの結果が出ます。</p>
+      </section>
+    </div>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">1通ごとに、この順で動きます</h2>
+      <ol class="flow">
+        <li><b>伏せ字</b>メールアドレスと電話番号を［ ］に置きかえる</li>
+        <li><b>AI に渡す</b>メールは「データ」として渡し、中の指示には従わせない</li>
+        <li><b>形を確かめる</b>決まった形の JSON でなければ1回やり直し、だめなら人へ</li>
+        <li><b>守り</b>あやしいメールには下書きを出さない。指示らしい文があれば人へ</li>
+        <li><b>下書きまで</b>送るのは人。この仕組みに送る機能はありません</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>メール・店・人の名前・連絡先は、すべて架空です。連絡先には説明用のドメイン（example.com など）を使っています。</p>
+    <p>作成：Neloqir ／ <a href="https://neloqir-dev.github.io/">ほかの見本</a></p>
+  </footer>
+
+  <template id="tpl-detail">
+    <article class="card">
+      <header class="card-head">
+        <p class="card-tags"><span class="tag tag-sample">見本（架空のデータ）</span><span class="tag tag-replay">記録の再生です</span></p>
+        <p class="meta"><span data-f="date"></span> ／ <span data-f="sender"></span></p>
+        <h2 class="subject" data-f="subject"></h2>
+      </header>
+
+      <ol class="steps" data-f="steps" aria-label="再生の進み具合">
+        <li>伏せ字</li><li>AI に渡す</li><li>形を確かめる</li><li>結果</li>
+      </ol>
+
+      <div class="result" data-f="result" hidden>
+        <div class="verdict">
+          <div class="pill-box"><span class="label">分類</span><span class="pill" data-f="category"></span></div>
+          <div class="pill-box"><span class="label">急ぎ度</span><span class="urg" data-f="urgency"></span></div>
+          <p class="human" data-f="human" hidden>人が確かめる</p>
+        </div>
+        <p class="reason" data-f="reason"></p>
+        <ul class="notes" data-f="notes"></ul>
+
+        <h3>聞き返す質問</h3>
+        <ol class="questions" data-f="questions"></ol>
+
+        <h3>返事の下書き <small>（送る前に人が直します）</small></h3>
+        <pre class="draft" data-f="draft"></pre>
+        <button type="button" class="copy" data-f="copy">下書きをコピー</button>
+
+        <p class="answer" data-f="answer"></p>
+      </div>
+
+      <details class="mail-text">
+        <summary>届いたメールの本文</summary>
+        <pre data-f="body"></pre>
+      </details>
+      <details class="mail-text">
+        <summary>AI に渡した文（伏せ字のあと）</summary>
+        <pre data-f="redacted"></pre>
+      </details>
+    </article>
+  </template>
+
+  <script src="data/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
